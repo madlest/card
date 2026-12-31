@@ -43,9 +43,10 @@ p { margin: 12px 0; }
 .links li { margin: 10px 0; }
 .links a { text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .contact { margin-top: 28px; }
-.contact .handle { margin: 0 14px 0 4px; }
+.contact .handle { margin: 0 12px 0 4px; }
 .handle { display: inline-block; }
 .handle svg { width: 22px; height: 22px; margin-right: 5px; vertical-align: -5px; }
+.handle.github svg { width: 18px; height: 18px; vertical-align: -3px; }
 .handle.x svg { width: 16px; height: 16px; vertical-align: -2px; }
 .support { margin: 32px 0 0; padding-top: 22px; border-top: 4px double var(--ink); }
 .support a { font-weight: 700; }
