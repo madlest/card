@@ -12,7 +12,7 @@ A small personal site for Madlest, live at [card.madlest.my.id](https://card.mad
 
 ## Editing
 
-- The pages are plain HTML, CSS, and JavaScript, with no build step. Open `index.html` in a browser to preview changes.
+- The pages are plain HTML, CSS, and JavaScript, with no build step. Links between pages leave out `.html`, so preview changes with a server that supports that, such as `npx serve`.
 - `assets/css/site.css` styles every page. The main colors and fonts are in `:root` at the top.
 - `assets/js/site.js` runs the chibi, plays the Susur demo on the home page, and runs the gallery viewer on the references page.
 - `comms.html` holds both languages: elements marked `lang="en"` and `lang="id"`. Change both when editing the text. Prices are only written once.
