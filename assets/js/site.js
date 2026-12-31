@@ -1,10 +1,37 @@
+// Every page: poke the chibi to make it hop and say something else.
 // Home: play the Susur demo unless the visitor prefers less motion.
 // Commissions: switch between Indonesian and English.
 // OC references page: view gallery art full size.
 // Without JavaScript the gallery links still open the original images.
 (() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // What the chibi says when poked: [English, Indonesian]. Its first line is in the HTML.
+  const lines = [
+    ['...whatcha doin?!', '...ngapain heh?!'],
+    ['Hey, that tickles!', 'Eh, geli!'],
+    ['Eepy...', 'Ngantuk...'],
+    ['Have you tried Susur?', 'Udah coba Susur?'],
+  ];
+  const chibi = document.querySelector('.chibi');
+  const bubble = document.querySelector('.bubble');
+  const english = bubble.querySelector('[lang="en"]') ?? bubble;
+  const indonesian = bubble.querySelector('[lang="id"]');
+  lines.push([english.textContent, indonesian?.textContent]);
+  bubble.setAttribute('aria-live', 'polite');
+  let next = 0;
+  chibi.addEventListener('click', () => {
+    const [en, id] = lines[next];
+    next = (next + 1) % lines.length;
+    english.textContent = en;
+    if (indonesian) indonesian.textContent = id;
+    if (still) return;
+    chibi.animate({ transform: ['none', 'translateY(-12px)', 'none'] }, { duration: 260, easing: 'ease-out' });
+    bubble.animate({ transform: ['scale(0.85)', 'none'] }, { duration: 160, easing: 'ease-out' });
+  });
+
   const demo = document.querySelector('.app video');
-  if (demo && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (demo && !still) {
     demo.play().catch(() => {});
   }
 

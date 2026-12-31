@@ -30,6 +30,15 @@ p { margin: 12px 0; }
 }
 .bubble { position: absolute; top: 34%; right: 98%; width: max-content; max-width: 260px; margin: 0; padding: 9px 14px; background: #fff; font: 25px/1.15 var(--title); -webkit-text-stroke: 0.02em currentColor; }
 .bubble::after { content: ""; position: absolute; left: 100%; bottom: 12px; border: solid transparent; border-width: 0 0 14px 16px; border-left-color: #fff; }
+.chibi { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.chibi:focus-visible { outline-color: #fff; }
+/* On load the chibi peeks out from behind the sheet, then speaks */
+@media (prefers-reduced-motion: no-preference) {
+  .chibi { animation: peek 0.55s 0.15s ease-out backwards; }
+  .bubble { transform-origin: 100% 80%; animation: speak 0.2s 0.75s ease-out backwards; }
+}
+@keyframes peek { from { transform: translateY(100%); } 75% { transform: translateY(-3%); } }
+@keyframes speak { from { opacity: 0; transform: scale(0.7); } }
 .sheet { position: relative; padding: 18px var(--pad) 48px; background: var(--orange); }
 
 .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 24px; margin-bottom: 40px; font-size: 14px; }
