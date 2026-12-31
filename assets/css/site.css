@@ -53,6 +53,7 @@ p { margin: 12px 0; }
 .links { margin: 26px 0 0; padding: 0; list-style: none; font: 30px/1.25 var(--title); -webkit-text-stroke: 0.02em currentColor; }
 .links li { margin: 10px 0; }
 .links a { text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.links svg { width: 28px; height: 28px; margin-left: 9px; vertical-align: -5px; }
 .contact { margin-top: 28px; }
 .contact .handle { margin: 0 12px 0 4px; }
 .handle { display: inline-block; }
