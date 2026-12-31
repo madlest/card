@@ -1,6 +1,12 @@
+// Home: play the Susur demo unless the visitor prefers less motion.
 // OC references page: view gallery art full size.
 // Without JavaScript the gallery links still open the original images.
 (() => {
+  const demo = document.querySelector('.app video');
+  if (demo && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    demo.play().catch(() => {});
+  }
+
   const viewer = document.querySelector('.viewer');
   const links = [...document.querySelectorAll('.gallery a')];
   if (!viewer || !viewer.showModal) return;
