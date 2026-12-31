@@ -24,11 +24,12 @@ p { margin: 12px 0; }
 
 /* Character sticker, tucked behind the top edge of the sheet */
 .page { max-width: 700px; margin: 0 auto; }
-.sticker { width: 230px; margin: 0 40px -24px auto; }
-.sticker.bust { width: 300px; margin-bottom: -6px; }
+.sticker { position: relative; width: 230px; margin: 0 40px -24px auto; }
 .sticker img, .gallery li:not(.dark) img {
   filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff);
 }
+.bubble { position: absolute; top: 34%; right: 98%; width: max-content; max-width: 260px; margin: 0; padding: 9px 14px; background: #fff; font: 25px/1.15 var(--title); -webkit-text-stroke: 0.02em currentColor; }
+.bubble::after { content: ""; position: absolute; left: 100%; bottom: 12px; border: solid transparent; border-width: 0 0 14px 16px; border-left-color: #fff; }
 .sheet { position: relative; padding: 18px var(--pad) 48px; background: var(--orange); }
 
 .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 24px; margin-bottom: 40px; font-size: 14px; }
@@ -58,6 +59,12 @@ p { margin: 12px 0; }
 .app video { display: block; width: calc(100% + 2 * var(--pad)); height: auto; margin: 26px calc(-1 * var(--pad)) -48px; }
 
 /* Commissions */
+/* Both languages are in the page; the one that doesn't match <html lang> is hidden */
+html:lang(id) body [lang="en"], html:not(:lang(id)) body [lang="id"] { display: none; }
+.top .lang { flex: 1 0 100%; padding: 0; }
+.lang button { padding: 6px 0; border: 0; background: none; color: inherit; font: 600 14px var(--body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.lang button:hover { background: var(--ink); color: var(--orange); }
+.lang button[aria-pressed="true"] { font-weight: 700; text-decoration: none; }
 .intro { max-width: 30em; font-size: 17px; }
 .status { font-size: 18px; font-weight: 700; }
 .status b { display: inline-block; padding: 3px 9px; background: var(--ink); color: #fff; }
@@ -110,7 +117,7 @@ sup { font-size: 0.7em; line-height: 0; }
   :root { --pad: 20px; }
   body { padding: 24px 10px 40px; }
   .sticker { width: 170px; margin: 0 20px -18px auto; }
-  .sticker.bust { width: 220px; margin-bottom: -5px; }
+  .bubble { max-width: 128px; padding: 7px 10px; font-size: 20px; }
   .top { margin-bottom: 28px; }
   .top nav { gap: 14px; }
   h1 { font-size: 38px; }
@@ -125,4 +132,9 @@ sup { font-size: 0.7em; line-height: 0; }
   .gallery .big img, .gallery .mid img { height: 220px; }
   .gallery .dark { flex: 1 0 100%; }
   .gallery .dark img { height: auto; }
+}
+
+@media (max-width: 350px) {
+  .prices { font-size: 13px; }
+  .prices :is(th, td) { padding-right: 8px; }
 }

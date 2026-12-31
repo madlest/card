@@ -23,12 +23,29 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bubbler+One&amp;family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&amp;display=swap">
+  <script>
+    // Pick the language before the page is drawn: ?lang=, then the visitor's last choice,
+    // then Indonesian for Indonesian browsers and time zones. English is the default.
+    (() => {
+      let lang = new URLSearchParams(location.search).get('lang');
+      try { lang ??= localStorage.getItem('lang'); } catch {}
+      if (lang !== 'id' && lang !== 'en') {
+        const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        const local = ['Asia/Jakarta', 'Asia/Pontianak', 'Asia/Makassar', 'Asia/Ujung_Pandang', 'Asia/Jayapura'].includes(zone);
+        lang = local || navigator.languages.some((l) => /^id\b/i.test(l)) ? 'id' : 'en';
+      }
+      document.documentElement.lang = lang;
+    })();
+  </script>
   <link rel="stylesheet" href="assets/css/site.css">
 </head>
 
 <body>
   <div class="page">
-    <div class="sticker"><img src="assets/images/image02_comms.png" alt="Madlest, a chibi with brown hair, golden eyes and a black scarf" width="739" height="739"></div>
+    <div class="sticker">
+      <p class="bubble"><span lang="en">Closed for now, sorry!</span><span lang="id">Lagi tutup dulu, maaf ya!</span></p>
+      <img src="assets/images/image02_comms.png" alt="Madlest, a chibi with brown hair, golden eyes and a black scarf" width="739" height="739">
+    </div>
     <main class="sheet">
       <div class="top">
         <nav aria-label="Main">
@@ -37,18 +54,22 @@
           <a href="ref.html">OC References</a>
         </nav>
         <p>art by: <a href="https://www.facebook.com/niafdh.ila">nia.fdh</a></p>
+        <p class="lang" hidden>
+          <button type="button" data-lang="id" lang="id-ID">Bahasa Indonesia</button> /
+          <button type="button" data-lang="en" lang="en-US">English</button>
+        </p>
       </div>
 
-      <h1 id="home">Madlest Vocal Tuning/Timing Commissions</h1>
-      <p class="intro">Hi there! I'm Madlest, and I do vocal tuning and timing to enhance your beautiful voice! Budget-friendly tuning for covers and small projects.</p>
-      <p class="status">Status: <b>CLOSED (Reserved only)</b></p>
-      <p><a href="https://youtube.com/playlist?list=PLoGO0VpcRG7cZRCNxLoPXtCBvt465MSOq">Samples</a>, <a href="https://trello.com/b/bH638i81/commissions-queue/" target="_blank" rel="noopener">Queue</a>, <a href="#tac">T&amp;C</a>, <a href="#price">Pricelist</a></p>
-      <p>Questions? Feel free to ask! <span class="handle"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M33.2,8.3c-2.5-1.1-5.1-1.9-7.9-2.4c-0.3,0.6-0.7,1.4-1,2c-2.9-0.4-5.8-0.4-8.7,0c-0.3-0.6-0.7-1.4-1-2 c-2.8,0.5-5.4,1.3-7.9,2.4c-5,7.2-6.3,14.2-5.6,21.1c3.3,2.3,6.5,3.8,9.6,4.7c0.8-1,1.5-2.1,2.1-3.3c-1.1-0.4-2.2-0.9-3.2-1.5 c0.3-0.2,0.5-0.4,0.8-0.6c6.3,2.8,13,2.8,19.2,0c0.3,0.2,0.5,0.4,0.8,0.6c-1,0.6-2.1,1.1-3.2,1.5c0.6,1.1,1.3,2.2,2.1,3.3 c3.1-0.9,6.3-2.4,9.6-4.7C39.7,21.4,37.5,14.4,33.2,8.3z M13.7,25.1c-1.9,0-3.4-1.7-3.4-3.7s1.5-3.7,3.4-3.7c1.9,0,3.5,1.7,3.4,3.7 C17.1,23.4,15.6,25.1,13.7,25.1z M26.3,25.1c-1.9,0-3.4-1.7-3.4-3.7s1.5-3.7,3.4-3.7c1.9,0,3.5,1.7,3.4,3.7 C29.7,23.4,28.2,25.1,26.3,25.1z" /></svg>Discord: <strong>madlest</strong></span></p>
+      <h1 id="home"><span lang="en">Madlest Vocal Tuning/Timing Commissions</span><span lang="id">Komisi Vocal Tuning/Timing Madlest</span></h1>
+      <p class="intro"><span lang="en">Hi there! I'm Madlest, and I do vocal tuning and timing to enhance your beautiful voice! Budget-friendly tuning for covers and small projects.</span><span lang="id">Halo! Aku Madlest. Aku mengerjakan vocal tuning dan timing supaya suaramu terdengar makin bagus! Harganya ramah di kantong, cocok untuk cover dan proyek kecil.</span></p>
+      <p class="status">Status: <b><span lang="en">CLOSED (Reserved only)</span><span lang="id">TUTUP (khusus yang sudah reservasi)</span></b></p>
+      <p><a href="https://youtube.com/playlist?list=PLoGO0VpcRG7cZRCNxLoPXtCBvt465MSOq"><span lang="en">Samples</span><span lang="id">Contoh hasil</span></a>, <a href="https://trello.com/b/bH638i81/commissions-queue/" target="_blank" rel="noopener"><span lang="en">Queue</span><span lang="id">Antrean</span></a>, <a href="#tac"><span lang="en">T&amp;C</span><span lang="id">S&amp;K</span></a>, <a href="#price"><span lang="en">Pricelist</span><span lang="id">Daftar harga</span></a></p>
+      <p><span lang="en">Questions? Feel free to ask!</span><span lang="id">Ada pertanyaan? Tanya saja!</span> <span class="handle"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M33.2,8.3c-2.5-1.1-5.1-1.9-7.9-2.4c-0.3,0.6-0.7,1.4-1,2c-2.9-0.4-5.8-0.4-8.7,0c-0.3-0.6-0.7-1.4-1-2 c-2.8,0.5-5.4,1.3-7.9,2.4c-5,7.2-6.3,14.2-5.6,21.1c3.3,2.3,6.5,3.8,9.6,4.7c0.8-1,1.5-2.1,2.1-3.3c-1.1-0.4-2.2-0.9-3.2-1.5 c0.3-0.2,0.5-0.4,0.8-0.6c6.3,2.8,13,2.8,19.2,0c0.3,0.2,0.5,0.4,0.8,0.6c-1,0.6-2.1,1.1-3.2,1.5c0.6,1.1,1.3,2.2,2.1,3.3 c3.1-0.9,6.3-2.4,9.6-4.7C39.7,21.4,37.5,14.4,33.2,8.3z M13.7,25.1c-1.9,0-3.4-1.7-3.4-3.7s1.5-3.7,3.4-3.7c1.9,0,3.5,1.7,3.4,3.7 C17.1,23.4,15.6,25.1,13.7,25.1z M26.3,25.1c-1.9,0-3.4-1.7-3.4-3.7s1.5-3.7,3.4-3.7c1.9,0,3.5,1.7,3.4,3.7 C29.7,23.4,28.2,25.1,26.3,25.1z" /></svg>Discord: <strong>madlest</strong></span></p>
 
-      <h2 id="tac">Terms and Conditions</h2>
+      <h2 id="tac"><span lang="en">Terms and Conditions</span><span lang="id">Syarat dan Ketentuan</span></h2>
       <div class="terms">
         <div>
-          <ul>
+          <ul lang="en">
             <li>Make sure your recordings are <strong>clean</strong>, with no <strong>background noise</strong> or <strong>clipping / peaking</strong></li>
             <li>Make sure vocals <strong>don't overlap</strong> within a track (1-2 seconds is okay, see the note under <a href="#price">Pricelist</a>)</li>
             <li>Send <strong>dry vocals</strong> (no reverb, EQ, or other effects) in <strong>.WAV format</strong>, exported <strong>from the start of the song</strong></li>
@@ -63,39 +84,59 @@
             <li>I send the finished <strong>.WAV</strong> files in a <strong>.ZIP</strong> <strong>after I receive your payment</strong></li>
             <li>I may use the finished work <strong>as a sample</strong>. Tell me if you don't want me to</li>
           </ul>
+          <ul lang="id">
+            <li>Pastikan rekamanmu <strong>bersih</strong>, tanpa <strong>noise</strong> atau <strong>clipping / peaking</strong></li>
+            <li>Pastikan vokal <strong>tidak bertumpuk</strong> dalam satu track (1-2 detik masih boleh, lihat catatan di <a href="#price">Daftar harga</a>)</li>
+            <li>Kirim <strong>vokal dry</strong> (tanpa reverb, EQ, atau efek lain) dalam <strong>format .WAV</strong>, diekspor <strong>dari awal lagu</strong></li>
+            <li>Sertakan versi <strong>off-vocal / instrumental</strong> dan <strong>on-vocal</strong> lagunya sebagai referensi</li>
+            <li><strong>Beri tahu aku</strong> kalau <strong>pitch atau nada dasar</strong> rekamanmu berbeda dari referensinya</li>
+            <li><strong>Beri nama file yang jelas</strong> (contoh: Madlest_Main1, Ujang_Harmo)</li>
+            <li>Kirim semuanya dalam satu file <strong>.ZIP atau .RAR</strong></li>
+            <li>Aku hanya mengerjakan <strong>tuning dan timing</strong>. Mixing dan mastering tidak termasuk</li>
+            <li><strong>Maksimal 3 kali revisi</strong>. Setelah itu aku tidak menerima permintaan perubahan lagi, tapi <strong>kesalahan dariku</strong> tetap aku perbaiki</li>
+            <li>Pengerjaan sekitar <strong>1-5 hari</strong>, dihitung sejak hari aku mulai</li>
+            <li>Bayar setelah kamu mendengar preview dan tidak ada revisi lagi: <strong>transfer bank</strong> atau <strong>e-wallet</strong> di Indonesia, <strong>PayPal</strong> untuk klien luar negeri</li>
+            <li>File <strong>.WAV</strong> yang sudah jadi aku kirim dalam <strong>.ZIP</strong> <strong>setelah pembayaran aku terima</strong></li>
+            <li>Hasilnya mungkin aku pakai <strong>sebagai sampel</strong>. Beri tahu aku kalau kamu keberatan</li>
+          </ul>
         </div>
         <div>
-          <p><strong>Credits:</strong></p>
+          <p><strong><span lang="en">Credits:</span><span lang="id">Kredit:</span></strong></p>
           <ul>
-            <li>Madlest <em><strong>(must include)</strong></em></li>
+            <li>Madlest <em><strong><span lang="en">(must include)</span><span lang="id">(wajib)</span></strong></em></li>
           </ul>
-          <p>Plus at least one of these links:</p>
+          <p><span lang="en">Plus at least one of these links:</span><span lang="id">Ditambah minimal satu dari link ini:</span></p>
           <ul>
             <li><a href="https://www.youtube.com/@madlest">Youtube Channel</a></li>
             <li><a href="https://twitter.com/Madlest_">X/Twitter</a></li>
             <li><a href="comms.html">Tuning Commission</a></li>
           </ul>
-          <p>Software used: <strong>Melodyne</strong></p>
+          <p><span lang="en">Software used:</span><span lang="id">Software yang dipakai:</span> <strong>Melodyne</strong></p>
         </div>
       </div>
 
-      <h2 id="price">Pricelist</h2>
-      <p>Starting prices, per track.</p>
+      <h2 id="price"><span lang="en">Pricelist</span><span lang="id">Daftar Harga</span></h2>
+      <p><span lang="en">Starting prices, per track.</span><span lang="id">Harga mulai dari, per track.</span></p>
       <table class="prices">
         <thead>
-          <tr><th scope="col">Vocal Tuning (+ Timing)</th><th scope="col">Indonesia</th><th scope="col">International</th></tr>
+          <tr><th scope="col">Vocal Tuning (+ Timing)</th><th scope="col">Indonesia</th><th scope="col"><span lang="en">International</span><span lang="id">Luar negeri</span></th></tr>
         </thead>
         <tbody>
           <tr><td>Main Vocal</td><td>Rp40.000,00</td><td>$5</td></tr>
-          <tr><td>Main Vocal, TV size (under 1.5 minutes)</td><td>Rp20.000,00</td><td>$3</td></tr>
+          <tr><td>Main Vocal, TV size <span lang="en">(under 1.5 minutes)</span><span lang="id">(di bawah 1,5 menit)</span></td><td>Rp20.000,00</td><td>$3</td></tr>
           <tr><td>Harmony</td><td>Rp19.000,00</td><td>$2</td></tr>
-          <tr><td>Harmony, TV size (under 1.5 minutes)</td><td>Rp9.000,00</td><td>$1</td></tr>
+          <tr><td>Harmony, TV size <span lang="en">(under 1.5 minutes)</span><span lang="id">(di bawah 1,5 menit)</span></td><td>Rp9.000,00</td><td>$1</td></tr>
         </tbody>
       </table>
-      <p><strong>International orders:</strong> prices are in USD, for clients paying from outside Indonesia through PayPal. Minimum order is $5.</p>
-      <p><strong>Note:</strong> If vocals overlap for only 1-2 seconds, the overlapping part counts as the same track. If they overlap for longer, it is charged as a separate track.</p>
+      <p lang="en"><strong>Commercial use:</strong> 2x the prices above. This covers songs that are sold or released on streaming platforms, ads, games, and company projects. Tell me before I start. YouTube covers stay at the normal price, even if they are monetized.</p>
+      <p lang="id"><strong>Penggunaan komersial:</strong> 2x harga di atas. Berlaku untuk lagu yang dijual atau dirilis di platform streaming, iklan, game, dan proyek perusahaan. Beri tahu aku sebelum aku mulai. Cover di YouTube tetap harga biasa, walaupun dimonetisasi.</p>
+      <p lang="en"><strong>International orders:</strong> prices are in USD, for clients paying from outside Indonesia through PayPal. Minimum order is $5.</p>
+      <p lang="id"><strong>Klien luar negeri:</strong> harga dalam USD, untuk yang membayar dari luar Indonesia lewat PayPal. Minimal order $5.</p>
+      <p lang="en"><strong>Note:</strong> If vocals overlap for only 1-2 seconds, the overlapping part counts as the same track. If they overlap for longer, it is charged as a separate track.</p>
+      <p lang="id"><strong>Catatan:</strong> Kalau vokal bertumpuk hanya 1-2 detik, bagian itu tetap dihitung satu track. Kalau lebih lama, dihitung sebagai track terpisah.</p>
     </main>
   </div>
+  <script src="assets/js/site.js"></script>
 </body>
 
 </html>
