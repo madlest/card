@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Open or close commissions on the live site: ./komisi buka | ./komisi tutup
+set -euo pipefail
+cd "$(dirname "$(readlink -f "$0")")"
+
+case "${1:-}" in
+  buka|tutup) ;;
+  '') echo "Status sekarang: $(cat status.txt)"; echo "Ganti dengan: komisi buka | komisi tutup"; exit ;;
+  *) echo "Pilihannya: buka atau tutup" >&2; exit 1 ;;
+esac
+
+git pull -q --ff-only
+if [ "$(cat status.txt)" = "$1" ]; then echo "Komisi memang sudah $1."; exit; fi
+echo "$1" > status.txt
+git commit -q -m "Set commissions to $1" -- status.txt
+git push -q
+echo "Komisi sekarang $1. Situsnya berubah dalam maksimal 5 menit."

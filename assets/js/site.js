@@ -17,7 +17,8 @@
   const bubble = document.querySelector('.bubble');
   const english = bubble.querySelector('[lang="en"]') ?? bubble;
   const indonesian = bubble.querySelector('[lang="id"]');
-  lines.push([english.textContent, indonesian?.textContent]);
+  const greeting = [english.textContent, indonesian?.textContent];
+  lines.push(greeting);
   bubble.setAttribute('aria-live', 'polite');
   let next = 0;
   chibi.addEventListener('click', () => {
@@ -29,6 +30,30 @@
     chibi.animate({ transform: ['none', 'translateY(-12px)', 'none'] }, { duration: 260, easing: 'ease-out' });
     bubble.animate({ transform: ['scale(0.85)', 'none'] }, { duration: 160, easing: 'ease-out' });
   });
+
+  // Commissions: status.txt says "buka" (open) or "tutup" (closed). The HTML shows the closed text.
+  if (document.querySelector('.status')) {
+    fetch('status.txt', { cache: 'no-cache' })
+      .then((response) => (response.ok ? response.text() : ''))
+      .then((text) => {
+        if (text.trim().toLowerCase() !== 'buka') return;
+        for (const element of document.querySelectorAll('[data-open]')) element.textContent = element.dataset.open;
+        for (const element of document.querySelectorAll('.order')) element.hidden = false;
+        greeting[0] = english.textContent;
+        greeting[1] = indonesian.textContent;
+      })
+      .catch(() => {});
+
+    // Typing "buka" or "tutup" opens the file on GitHub, where only the owner can save it.
+    let typed = '';
+    addEventListener('keydown', (event) => {
+      if (event.ctrlKey || event.altKey || event.metaKey || event.key.length !== 1) return;
+      typed = (typed + event.key.toLowerCase()).slice(-5);
+      if (typed.endsWith('buka') || typed === 'tutup') {
+        location.href = 'https://github.com/madlest/card/edit/main/status.txt';
+      }
+    });
+  }
 
   const demo = document.querySelector('.app video');
   if (demo && !still) {
