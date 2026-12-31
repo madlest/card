@@ -14,4 +14,6 @@ This repository hosts a small personal website for Madlest.
 
 - All pages are static HTML/CSS files.
 - The site is designed for GitHub Pages and can be viewed directly from the repository root.
-- A back link to `index.html` is included on both `ref.html` and `comms.html` for easier navigation.
+- All pages share one stylesheet (`assets/css/site.css`) and the same top navigation. Colors and fonts are set in `:root` at the top of that file.
+- `assets/js/site.js` runs the gallery viewer on `ref.html`.
+- The commission status is the `status` line near the top of `comms.html`.
