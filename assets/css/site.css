@@ -3,6 +3,7 @@
 :root {
   --orange: #ffa029;
   --ink: #17100c;
+  --susur: #8c9de5;
   --title: "Bubbler One", "Trebuchet MS", sans-serif;
   --body: "Montserrat", "Segoe UI", sans-serif;
   --pad: 44px;
@@ -62,10 +63,15 @@ p { margin: 12px 0; }
 .support a { font-weight: 700; }
 .support svg { width: 26px; height: 26px; margin-right: 4px; fill: #a80a10; vertical-align: -6px; }
 
-.app h2 { display: flex; align-items: center; gap: 10px; }
-.app p { max-width: 36em; }
+/* The sheet fades from orange, through a sunset pink, to the blue at the top of the demo */
+.app .fade { display: flow-root; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad) 28px; background: linear-gradient(var(--orange), #ff8d6f, #f987a4, #dc8bcd, #b693e3, var(--susur)); }
+.app a:hover { color: var(--susur); }
+.app .fade::before { content: ""; display: block; margin: 44px 0 30px; border-top: 4px double var(--ink); }
+.app h2 { display: flex; align-items: center; gap: 10px; margin: 14px 0 0; padding: 0; border: 0; }
+/* A pane of glass over the fade. No blur: there is only smooth color behind it */
+.glass { padding: 4px 18px; border: 1px solid rgb(255 255 255 / 0.55); border-radius: 8px; background: linear-gradient(135deg, rgb(255 255 255 / 0.26), rgb(255 255 255 / 0.06) 60%, rgb(255 255 255 / 0.14)); box-shadow: 0 6px 18px rgb(40 30 80 / 0.1); }
 /* Demo sits flush against the bottom edge of the sheet */
-.app video { display: block; width: calc(100% + 2 * var(--pad)); height: auto; margin: 26px calc(-1 * var(--pad)) -48px; }
+.app video { display: block; width: calc(100% + 2 * var(--pad)); height: auto; margin: 0 calc(-1 * var(--pad)) -48px; }
 
 /* Commissions */
 /* Both languages are in the page; the one that doesn't match <html lang> is hidden */
@@ -131,6 +137,7 @@ sup { font-size: 0.7em; line-height: 0; }
   .top nav { gap: 14px; }
   h1 { font-size: 38px; }
   .links { font-size: 26px; }
+  .glass { padding: 2px 14px; }
   .contact .handle { display: block; margin: 6px 0 0; }
   .terms { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .facts th { width: 7.5em; }
