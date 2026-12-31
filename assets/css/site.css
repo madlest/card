@@ -76,7 +76,8 @@ th { font-weight: 700; }
 /* OC references */
 .facts th { width: 11em; font-weight: 500; }
 .facts td { font-weight: 700; }
-.facts i { display: inline-block; width: 44px; height: 18px; margin-right: 10px; border: 2px solid #fff; vertical-align: -4px; }
+.facts i { display: inline-block; width: 44px; height: 18px; margin-right: 10px; border: 2px solid #fff; outline: 1px solid var(--ink); vertical-align: -4px; }
+.facts small { font-size: 13px; font-weight: 500; }
 sup { font-size: 0.7em; line-height: 0; }
 .gallery { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 34px 16px; margin: 26px 0 0; padding: 0; list-style: none; }
 .gallery a { position: relative; display: block; text-decoration: none; }
@@ -116,7 +117,9 @@ sup { font-size: 0.7em; line-height: 0; }
   .links { font-size: 26px; }
   .contact .handle { display: block; margin: 6px 0 0; }
   .terms { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .facts th { width: 8.5em; }
+  .facts th { width: 7.5em; }
+  .facts td { padding-right: 0; }
+  .facts i { width: 26px; margin-right: 7px; }
   .gallery { gap: 26px 12px; }
   .gallery img { height: 144px; }
   .gallery .big img, .gallery .mid img { height: 220px; }
